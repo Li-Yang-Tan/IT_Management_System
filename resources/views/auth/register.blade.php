@@ -122,13 +122,14 @@
 <!-- Form Section -->
 <section class="px-xl pb-xxl flex-1">
 <form action="#" class="flex flex-col gap-md" method="POST">
+@csrf
 <!-- Full Name -->
 <div class="relative">
 <label class="sr-only" for="fullName">Full Name</label>
 <div class="absolute inset-y-0 left-0 pl-sm flex items-center pointer-events-none">
 <span class="material-symbols-outlined text-[20px] text-secondary" data-icon="person">person</span>
 </div>
-<input class="w-full pl-[40px] pr-sm py-sm bg-surface-container-lowest border border-outline-variant/50 rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-secondary focus:ring-0 focus:shadow-input-focus transition-all duration-200 outline-none" id="fullName" name="fullName" placeholder="Full Name" required="" type="text"/>
+<input class="w-full pl-[40px] pr-sm py-sm bg-surface-container-lowest border border-outline-variant/50 rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-secondary focus:ring-0 focus:shadow-input-focus transition-all duration-200 outline-none" id="name" name="name" placeholder="Full Name" required="" type="text" value="{{ old('name') }}"/>
 </div>
 <!-- Email -->
 <div class="relative">
@@ -136,15 +137,20 @@
 <div class="absolute inset-y-0 left-0 pl-sm flex items-center pointer-events-none">
 <span class="material-symbols-outlined text-[20px] text-secondary" data-icon="mail">mail</span>
 </div>
-<input class="w-full pl-[40px] pr-sm py-sm bg-surface-container-lowest border border-outline-variant/50 rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-secondary focus:ring-0 focus:shadow-input-focus transition-all duration-200 outline-none" id="email" name="email" placeholder="Email" required="" type="email"/>
+<input class="w-full pl-[40px] pr-sm py-sm bg-surface-container-lowest border border-outline-variant/50 rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-secondary focus:ring-0 focus:shadow-input-focus transition-all duration-200 outline-none" id="email" name="email" placeholder="Email" required="" type="email" value="{{ old('email') }}"/>
 </div>
+@error('email')
+    <div class="text-red-500 text-sm mt-1">
+        {{ $message }}
+    </div>
+@enderror
 <!-- Position -->
 <div class="relative">
 <label class="sr-only" for="position">Position</label>
 <div class="absolute inset-y-0 left-0 pl-sm flex items-center pointer-events-none">
 <span class="material-symbols-outlined text-[20px] text-secondary" data-icon="work">work</span>
 </div>
-<input class="w-full pl-[40px] pr-sm py-sm bg-surface-container-lowest border border-outline-variant/50 rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-secondary focus:ring-0 focus:shadow-input-focus transition-all duration-200 outline-none" id="position" name="position" placeholder="Position" type="text"/>
+<input class="w-full pl-[40px] pr-sm py-sm bg-surface-container-lowest border border-outline-variant/50 rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-secondary focus:ring-0 focus:shadow-input-focus transition-all duration-200 outline-none" id="position" name="position" placeholder="Position" type="text" value="{{ old('position') }}"/>
 </div>
 <!-- Password -->
 <div class="relative">
@@ -152,16 +158,26 @@
 <div class="absolute inset-y-0 left-0 pl-sm flex items-center pointer-events-none">
 <span class="material-symbols-outlined text-[20px] text-secondary" data-icon="lock">lock</span>
 </div>
-<input class="w-full pl-[40px] pr-sm py-sm bg-surface-container-lowest border border-outline-variant/50 rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-secondary focus:ring-0 focus:shadow-input-focus transition-all duration-200 outline-none" id="password" name="password" placeholder="Password" required="" type="password"/>
+<input class="w-full pl-[40px] pr-sm py-sm bg-surface-container-lowest border border-outline-variant/50 rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-secondary focus:ring-0 focus:shadow-input-focus transition-all duration-200 outline-none" id="password" name="password" placeholder="Password" required="" type="password" />
 </div>
+@error('password')
+    <div class="text-red-500 text-sm mt-1">
+        {{ $message }}
+    </div>
+@enderror
 <!-- Confirm Password -->
 <div class="relative">
 <label class="sr-only" for="confirmPassword">Confirm Password</label>
 <div class="absolute inset-y-0 left-0 pl-sm flex items-center pointer-events-none">
 <span class="material-symbols-outlined text-[20px] text-secondary" data-icon="lock">lock</span>
 </div>
-<input class="w-full pl-[40px] pr-sm py-sm bg-surface-container-lowest border border-outline-variant/50 rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-secondary focus:ring-0 focus:shadow-input-focus transition-all duration-200 outline-none" id="confirmPassword" name="confirmPassword" placeholder="Confirm Password" required="" type="password"/>
+<input class="w-full pl-[40px] pr-sm py-sm bg-surface-container-lowest border border-outline-variant/50 rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline focus:border-secondary focus:ring-0 focus:shadow-input-focus transition-all duration-200 outline-none" id="password" name="password_confirmation" placeholder="Confirm Password" required="" type="password"/>
 </div>
+@error('password')
+    <div class="text-red-500 text-sm mt-1">
+        {{ $message }}
+    </div>
+@enderror
 <!-- Primary Button -->
 <button class="w-full h-[48px] mt-xs bg-primary-container hover:bg-[#467294] text-on-primary font-headline-md text-headline-md rounded-[8px] transition-colors duration-200 flex items-center justify-center" type="submit">
                     Create Account
@@ -175,16 +191,4 @@
 </div>
 </section>
 </main>
-<!-- Footer Component (Shared) -->
-<footer class="w-full py-xl bg-transparent flex flex-col md:flex-row justify-center items-center gap-md absolute bottom-0 left-0">
-<div class="flex items-center gap-sm">
-<span class="font-label-md text-label-md font-semibold text-primary">IT Admin Portal</span>
-<span class="font-label-md text-label-md text-on-surface-variant">© 2024 IT Management Systems. All rights reserved.</span>
-</div>
-<div class="flex items-center gap-md">
-<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all duration-200" href="#">Privacy Policy</a>
-<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all duration-200" href="#">Terms of Service</a>
-<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all duration-200" href="#">Security Compliance</a>
-</div>
-</footer>
 </body></html>
