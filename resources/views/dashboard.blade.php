@@ -1,4 +1,7 @@
 <!DOCTYPE html>
+@extends('layouts.app')
+@section('title', 'dashboard')
+@section('content')
 
 <html lang="en" style=""><head>
 <meta charset="utf-8"/>
