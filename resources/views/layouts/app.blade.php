@@ -62,7 +62,12 @@
                         "surface-container-highest": "#e2e3db",
                         "tertiary": "#004260",
                         "error-container": "#ffdad6",
-                        "on-surface-variant": "#42474d"
+                        "on-surface-variant": "#42474d",
+                        "neutral": "#6b7280",
+                        "neutral-foreground": "#111827",
+                        "primary-hover": "#17384d",
+                        "secondary-hover": "#2a5673",
+                        "error-hover": "#9b1515",
                     },
 
                     borderRadius: {
