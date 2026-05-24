@@ -13,33 +13,34 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <style>
         body {
-            background-color: #F7F8F0; /* Fallback for background */
+                background-color: #F7F8F0; /* Fallback for background */
         }
+
         .card-shadow {
-            box-shadow: 0 10px 30px rgba(53, 88, 114, 0.05);
+                box-shadow: 0 10px 30px rgba(53, 88, 114, 0.05);
         }
-        
+
         /* Sidebar Transitions */
         #sidebar, #main-content, #header {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        
+
         @media (min-width: 768px) {
-            .sidebar-expanded #sidebar { width: 16rem; }
-            .sidebar-expanded #main-content { margin-left: 16rem; }
-            .sidebar-expanded #header { left: 16rem; }
-            
-            .sidebar-collapsed #sidebar { width: 5rem; }
-            .sidebar-collapsed #main-content { margin-left: 5rem; }
-            .sidebar-collapsed #header { left: 5rem; }
-            
-            .sidebar-collapsed .nav-label { display: none; }
-            .sidebar-collapsed .logo-details { display: none; }
-            .sidebar-collapsed .nav-item { justify-content: center; padding-left: 0; padding-right: 0; }
-            .sidebar-collapsed .logo-container { padding-left: 0; padding-right: 0; justify-content: center; }
-            .sidebar-collapsed #toggle-icon { transform: rotate(180deg); }
+                .sidebar-expanded #sidebar { width: 16rem; }
+                .sidebar-expanded #main-content { margin-left: 16rem; }
+                .sidebar-expanded #header { left: 16rem; }
+
+                .sidebar-collapsed #sidebar { width: 5rem; }
+                .sidebar-collapsed #main-content { margin-left: 5rem; }
+                .sidebar-collapsed #header { left: 5rem; }
+
+                .sidebar-collapsed .nav-label { display: none; }
+                .sidebar-collapsed .logo-details { display: none; }
+                .sidebar-collapsed .nav-item { justify-content: center; padding-left: 0; padding-right: 0; }
+                .sidebar-collapsed .logo-container { padding-left: 0; padding-right: 0; justify-content: center; }
+                .sidebar-collapsed #toggle-icon { transform: rotate(180deg); }
         }
-    </style>
+</style>
 </head>
 <body class="bg-background text-on-background font-body-md min-h-screen flex overflow-hidden sidebar-expanded" id="app-body">
 <!-- SideNavBar -->
