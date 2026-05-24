@@ -40,7 +40,7 @@ class AuthController {
     }
 
     if($this->service->login($request)) {
-      return redirect()->route('register')->with('success', 'Account created successfully!');
+      return redirect()->route('dashboard')->with('success', 'Account created successfully!');
     }else {
       return back()->withErrors([
           'email' => 'Invalid email address or password'
